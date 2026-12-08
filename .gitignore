@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+*.sqlite*
+*.db*
+*.lock
+*.jsonl
+runtime/
+STOP
+.DS_Store
