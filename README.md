@@ -30,6 +30,16 @@ A decision becomes eligible on a later book after the configured latency. Paper 
 
 The report gives realized net USDC, win count and realized peak-to-trough drawdown per horizon. Gaps, stale books and insufficient exit depth can censor outcomes. A gap does not imply a flat economic position. Review censored counts and pending/open horizons alongside completed trades. Large censoring can bias results. Displayed depth cannot establish passive queue position or guarantee a fill. The simulator uses taker orders; latency is an assumption. Hold out later dates before comparing horizons, and report the results again on untouched data after choosing one.
 
+## Verify a real BTC feed
+
+Run the read-only **BTC mainnet paper check** under GitHub Actions, or invoke it locally from the repository root. The output directory must be new.
+
+~~~sh
+python3 -m scripts.check_feed --seconds 420 --output runtime/first-capture
+~~~
+
+The check records public BTC books and trades, replays the SQLite tape, and compares the entire fills file and portfolio summary with the online paper run. It stops early if either feed never arrives during the first minute. It requires fresh books spanning at least 85% of the requested window and at least one BTC trade print. A capture can pass with zero signals. Check the recorded gaps, stale books, unfinished positions and trade counts before interpreting the result. The tape omits participant addresses. The manual workflow keeps the tape, fills and JSON summary as downloadable artifacts for seven days.
+
 ## Signed account execution
 
 Use an approved API agent and a dedicated traditional perpetuals account. Set HL_ACCOUNT to the funded account's public address and HL_AGENT_KEY to its agent's signing key via your local secret manager. Use the same state file for the lifetime of that account and run one executor per account. Mainnet access is a separate, deliberate CLI option. No signing key is needed for the paper command.
