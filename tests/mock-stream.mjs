@@ -10,13 +10,14 @@ globalThis.WebSocket = class {
   send(raw) {
     const sub = JSON.parse(raw);
     if (sub.method === 'ping') return;
-    if (sub.subscription.coin !== 'BTC') throw new Error('wrong instrument');
+    if ((sub.subscription.coin ?? sub.subscription.c) !== 'BTC') throw new Error('wrong instrument');
     seen.push(sub.subscription.type);
     if (seen.length === 2) {
-      if (seen.join(',') !== 'l2Book,trades') throw new Error('wrong subscriptions');
+      if (!['l2Book,trades','l2,trades'].includes(seen.join(','))) throw new Error('wrong subscriptions');
       this.onmessage({data: JSON.stringify({channel:'subscriptionResponse',data:{}})});
       this.onmessage({data: JSON.stringify({channel:'trades',data:[]})});
-      this.onmessage({data: JSON.stringify({channel:'l2Book',data:{coin:'BTC'}})});
+      const book = {coin:'BTC',time:1000,levels:[[{px:'10',sz:'1'}],[{px:'11',sz:'2'}]]};
+      this.onmessage({data: JSON.stringify(seen[0] === 'l2' ? {channel:'l2',data:{s:book}} : {channel:'l2Book',data:book})});
       setTimeout(() => process.exit(0), 40);
     }
   }
