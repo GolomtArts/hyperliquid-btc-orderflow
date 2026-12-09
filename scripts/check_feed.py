@@ -31,7 +31,8 @@ def observe(duration, directory):
     directory.mkdir(parents=True, exist_ok=False)
     tape_path = directory / "btc.sqlite"
     counters = Counter()
-    first = last = None
+    first = last = previous_book = None
+    continuous_ms = 0
     fill_path = directory / "paper-fills.jsonl"
     with fill_path.open("x") as fills:
         def emit(row):
@@ -51,6 +52,8 @@ def observe(duration, directory):
                     finally:
                         signal.setitimer(signal.ITIMER_REAL, 0)
                     channel = item["channel"]
+                    if channel == "gap":
+                        previous_book = None
                     if channel == "trades":
                         for trade in item["data"]:
                             # Retain the market fields used by the engine, omit trader addresses.
@@ -64,6 +67,9 @@ def observe(duration, directory):
                         if first is None:
                             first = item["received"]
                         last = item["received"]
+                        if previous_book is not None and 0 < last - previous_book <= MAX_AGE:
+                            continuous_ms += last - previous_book
+                        previous_book = last
                     counters[channel] += 1
                     tape.append(item)
                     study.feed(item)
@@ -86,13 +92,13 @@ def observe(duration, directory):
     def iso(ts):
         return datetime.fromtimestamp(ts / 1000, timezone.utc).isoformat() if ts is not None else None
     result = dict(network="mainnet", coin="BTC", mode="paper", utc_start=iso(first), utc_end=iso(last),
-                  span_seconds=span, messages=dict(counters), replay_identical=same,
+                  span_seconds=span, continuous_seconds=continuous_ms / 1000, messages=dict(counters), replay_identical=same,
                   fills_sha256=digest(fill_path), paper=study.report(),
                   parameters=dict(target_usdc=100, taker_fee_bps=4.5, latency_ms=250))
     with (directory / "summary.json").open("x") as file:
         json.dump(result, file, default=str, indent=2)
     print(json.dumps(result, default=str), flush=True)
-    return bool(same and counters["fresh_books"] >= 2 and counters["trade_prints"] and span >= duration * 0.85)
+    return bool(same and counters["fresh_books"] >= 2 and counters["trade_prints"] and continuous_ms >= duration * 850)
 
 
 if __name__ == "__main__":
