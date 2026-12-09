@@ -14,13 +14,13 @@ python3 -m unittest discover -s tests -v
 python3 -m btcflow paper --db runtime/btc-mainnet.sqlite
 ~~~
 
-The paper command opens a public WebSocket, subscribes to BTC l2Book and trades, records incoming messages in arrival order and updates four simulated portfolios. It prints a JSON summary every minute. Leave it running on an always-on host with synchronized time and adequate disk space. Each reconnect adds a gap marker. Ctrl-C closes the stream. Restarting appends to the same network-specific tape and starts a fresh paper session. Run replay to aggregate recorded sessions. Uninterrupted operation has not been benchmarked.
+The paper command opens a public WebSocket, subscribes to BTC incremental l2 depth and trades, records incoming messages in arrival order and updates four simulated portfolios. It prints a JSON summary every minute. Leave it running on an always-on host with synchronized time and adequate disk space. Each reconnect adds a gap marker. Ctrl-C closes the stream. Restarting appends to the same network-specific tape and starts a fresh paper session. Run replay to aggregate recorded sessions. Uninterrupted operation has not been benchmarked.
 
 ~~~sh
 python3 -m btcflow replay --db runtime/btc-mainnet.sqlite --fee-bps 4.5 --latency-ms 250 --fills runtime/replay-01.jsonl
 ~~~
 
-The fills path must be new. Paper trade sizes and fees are configurable examples. The fee argument is basis points per side. Look up your own taker rate and model both entry and exit. The tape stores full public exchange messages and grows with traffic. To archive a tape, stop its writer and use SQLite's backup API or keep the SQLite WAL files together with the database.
+The fills path must be new. Paper trade sizes and fees are configurable examples. The fee argument is basis points per side. Look up your own taker rate and model both entry and exit. The paper tape stores normalized BTC depth snapshots and public trade messages and grows with traffic. To archive a tape, stop its writer and use SQLite's backup API or keep the SQLite WAL files together with the database.
 
 ## What the signal tests
 
@@ -38,7 +38,7 @@ Run the read-only **BTC mainnet paper check** under GitHub Actions, or invoke it
 python3 -m scripts.check_feed --seconds 420 --output runtime/first-capture
 ~~~
 
-The check records public BTC books and trades, replays the SQLite tape, and compares the entire fills file and portfolio summary with the online paper run. It stops early if either feed never arrives during the first minute. It requires fresh books spanning at least 85% of the requested window and at least one BTC trade print. A capture can pass with zero signals. Check the recorded gaps, stale books, unfinished positions and trade counts before interpreting the result. The tape omits participant addresses. The manual workflow keeps the tape, fills and JSON summary as downloadable artifacts for seven days.
+The check records public BTC books and trades, replays the SQLite tape, and compares the entire fills file and portfolio summary with the online paper run. It stops early if either feed never arrives during the first minute. It requires fresh book-to-book intervals of at most three seconds to cover at least 85% of the requested window and at least one BTC trade print. A capture can pass with zero signals. Check the recorded gaps, stale books, unfinished positions and trade counts before interpreting the result. The tape omits participant addresses. The manual workflow keeps the tape, fills and JSON summary as downloadable artifacts for seven days.
 
 ## Signed account execution
 
