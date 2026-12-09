@@ -12,3 +12,7 @@ __pycache__/
 runtime/
 STOP
 .DS_Store
+
+# Operator research inputs and append-only handoffs
+/data/
+/journal/

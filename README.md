@@ -4,6 +4,8 @@ A BTC/USDC perpetual-futures research and execution system for Hyperliquid. It r
 
 **Release status:** research prototype. The included example is synthetic. The repository makes no claim of exchange acceptance, continuous uptime, trading performance or a profitable holding period. Signed execution requires separate account-level testing.
 
+The Section II review files are in .claude/agents, .claude/skills and research/. The public order-flow capture is one candidate family under review. Its results do not grant paper admission or authorize a funded deployment.
+
 ## Run from the repository root
 
 Use Python 3.11+ on Linux or macOS. Streaming also needs Node.js 22.4+ for its built-in WebSocket client. The offline example and replay use the Python standard library.
@@ -42,7 +44,7 @@ The check records public BTC books and trades, replays the SQLite tape, and comp
 
 ## Signed account execution
 
-Use an approved API agent and a dedicated traditional perpetuals account. Set HL_ACCOUNT to the funded account's public address and HL_AGENT_KEY to its agent's signing key via your local secret manager. Use the same state file for the lifetime of that account and run one executor per account. Mainnet access is a separate, deliberate CLI option. No signing key is needed for the paper command.
+Use an approved API agent and a dedicated traditional perpetuals account. Set HL_ACCOUNT to the funded account's public address and HL_AGENT_KEY to its agent's signing key via your local secret manager. Use the same state file for the lifetime of that account and run one executor per account. Signed execution in this research revision targets testnet. No signing key is needed for the paper command.
 
 ~~~sh
 python3 -m venv .venv
@@ -57,7 +59,7 @@ Place a file named STOP in the working directory to block entries and request a 
 
 Every signed action records a unique client order ID before sending. On an ambiguous response the process stops. Inspect the journal, exchange orders, fills and actual position. Resume only once they reconcile. If operator intervention flattened the account after an ambiguous order, archive the old database and start a new one after verifying the order has reached terminal status and no open orders or positions remain. This resets the daily equity baseline. Unrelated trading or deposits/withdrawals affect account-level limits. Use the same attributed account for signing and reconciliation.
 
-For mainnet the CLI additionally requires --network mainnet --enable-real-orders and a separate state file. The paper and replay paths cannot place orders.
+The research-stage CLI and SDK connection factory reject mainnet order routing. Public mainnet data remains available to the paper command. The paper and replay paths cannot place orders.
 
 ## Sources and license
 
