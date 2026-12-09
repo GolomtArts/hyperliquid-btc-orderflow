@@ -1,0 +1,152 @@
+{
+  "mode": "retrospective paper engineering check",
+  "unit": "USDC",
+  "assumptions": {
+    "initial_equity": 1000,
+    "max_order": 100,
+    "annual_excess": ".06",
+    "annual_vol": ".24",
+    "daily_volume_btc": 10000,
+    "daily_vol": ".02"
+  },
+  "captures": [
+    {
+      "start_utc": "2026-12-09T13:32:01.587000+00:00",
+      "end_utc": "2026-12-09T13:39:00.988000+00:00",
+      "fills_sha256": "9a8d63a4b71fcd39d5c04be259049911d97f45ae357e8be15bda816452514131",
+      "horizons": {
+        "10": {
+          "completed_pairs_matched": 2,
+          "counts": {
+            "Entry": 2,
+            "Exit": 2
+          },
+          "cash_usdc": "999.8246240019001970684575015",
+          "equity_last_mark_usdc": "999.8246240019001970684575015",
+          "position_btc": "0.00000",
+          "fees_usdc": "0.17983269000",
+          "impact_usdc": "0.003583308099802931542498559366",
+          "stop": null,
+          "daily_halted": false,
+          "drawdown_halted": false
+        },
+        "30": {
+          "completed_pairs_matched": 2,
+          "counts": {
+            "Entry": 2,
+            "Exit": 2
+          },
+          "cash_usdc": "999.7703290937825595336061201",
+          "equity_last_mark_usdc": "999.7703290937825595336061201",
+          "position_btc": "0.00000",
+          "fees_usdc": "0.17985711150",
+          "impact_usdc": "0.003583794717440466393879946857",
+          "stop": null,
+          "daily_halted": false,
+          "drawdown_halted": false
+        },
+        "60": {
+          "completed_pairs_matched": 2,
+          "counts": {
+            "Entry": 2,
+            "Exit": 2
+          },
+          "cash_usdc": "999.6377882898867677404034113",
+          "equity_last_mark_usdc": "999.6377882898867677404034113",
+          "position_btc": "0.00000",
+          "fees_usdc": "0.1799167275000000000000000000",
+          "impact_usdc": "0.003584982613232259596588740203",
+          "stop": null,
+          "daily_halted": false,
+          "drawdown_halted": false
+        },
+        "300": {
+          "completed_pairs_matched": 1,
+          "counts": {
+            "Entry": 2,
+            "Exit": 1
+          },
+          "cash_usdc": "999.8584069311506422302980677",
+          "equity_last_mark_usdc": "999.7589119311506422302980677",
+          "position_btc": "-0.00201",
+          "fees_usdc": "0.13488537150",
+          "impact_usdc": "0.002687697349357769701932313965",
+          "stop": null,
+          "daily_halted": false,
+          "drawdown_halted": false
+        }
+      }
+    },
+    {
+      "start_utc": "2026-12-09T21:40:13.517000+00:00",
+      "end_utc": "2026-12-09T21:48:12.510000+00:00",
+      "fills_sha256": "4f9263575c8798c937d9b75220ba12e9c9378834cd6ba184cd0e4528b963a986",
+      "horizons": {
+        "10": {
+          "completed_pairs_matched": 2,
+          "counts": {
+            "NonIncreasingBook": 1,
+            "Entry": 2,
+            "Exit": 2
+          },
+          "cash_usdc": "1000.162800121992239982207257",
+          "equity_last_mark_usdc": "1000.162800121992239982207257",
+          "position_btc": "0.00000",
+          "fees_usdc": "0.17914365000",
+          "impact_usdc": "0.003556228007760017792742595988",
+          "stop": null,
+          "daily_halted": false,
+          "drawdown_halted": false
+        },
+        "30": {
+          "completed_pairs_matched": 2,
+          "counts": {
+            "NonIncreasingBook": 1,
+            "Entry": 2,
+            "Exit": 2
+          },
+          "cash_usdc": "999.9161569760995497450735023",
+          "equity_last_mark_usdc": "999.9161569760995497450735023",
+          "position_btc": "0.00000",
+          "fees_usdc": "0.17925458850",
+          "impact_usdc": "0.003558435400450254926497721099",
+          "stop": null,
+          "daily_halted": false,
+          "drawdown_halted": false
+        },
+        "60": {
+          "completed_pairs_matched": 2,
+          "counts": {
+            "NonIncreasingBook": 1,
+            "Entry": 2,
+            "Exit": 2
+          },
+          "cash_usdc": "999.8603613818022361564194019",
+          "equity_last_mark_usdc": "999.8603613818022361564194019",
+          "position_btc": "0.00000",
+          "fees_usdc": "0.17927968500",
+          "impact_usdc": "0.003558933197763843580598042318",
+          "stop": null,
+          "daily_halted": false,
+          "drawdown_halted": false
+        },
+        "300": {
+          "completed_pairs_matched": 1,
+          "counts": {
+            "NonIncreasingBook": 1,
+            "Entry": 2,
+            "Exit": 1
+          },
+          "cash_usdc": "999.3026157716520933638498872",
+          "equity_last_mark_usdc": "999.4568407716520933638498872",
+          "position_btc": "-0.00199",
+          "fees_usdc": "0.13470896250",
+          "impact_usdc": "0.002675265847906636150112766614",
+          "stop": null,
+          "daily_halted": false,
+          "drawdown_halted": false
+        }
+      }
+    }
+  ]
+}

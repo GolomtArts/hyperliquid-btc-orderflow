@@ -1,4 +1,4 @@
-# Listing 8. Operator-owned specification for the Section V engine.
+# Listing 8. Operator-owned limits loaded by the Section V paper engine.
 # The Section II research configuration has no funded execution route.
 max_strategy_weight = 0.30
 max_gross_exposure = 1.00

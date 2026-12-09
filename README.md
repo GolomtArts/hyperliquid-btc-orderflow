@@ -10,12 +10,15 @@ The Section II review files are in .claude/agents, .claude/skills and research/.
 
 The [Section IV market-data pipeline and frozen BTC window](research/README.md#section-iv) use public Hyperliquid endpoints without trading credentials.
 
+The [Section V paper engine](engine/README.md) adds compiled pre-trade limits, volatility and Kelly sizing, and capacity costs. Build its Rust crate before running the full test suite.
+
 ## Run from the repository root
 
 Use Python 3.11+ on Linux or macOS. Streaming also needs Node.js 22.4+ for its built-in WebSocket client. The offline example and replay use the Python standard library.
 
 ~~~sh
 python3 -m btcflow demo
+cargo build --locked --release --manifest-path engine/Cargo.toml
 python3 -m unittest discover -s tests -v
 python3 -m btcflow paper --db runtime/btc-mainnet.sqlite
 ~~~

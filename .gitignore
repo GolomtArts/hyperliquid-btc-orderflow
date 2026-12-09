@@ -16,3 +16,7 @@ STOP
 # Operator research inputs and append-only handoffs
 /data/
 /journal/
+
+/engine/target/
+/KILL
+!/engine/Cargo.lock
