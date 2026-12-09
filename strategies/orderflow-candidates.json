@@ -1,0 +1,15 @@
+{
+  "instrument": "Hyperliquid native BTC perpetual",
+  "status": "research_only",
+  "family": "order flow",
+  "origin": "Repository-defined hypothesis; the six-page guide does not specify this rule.",
+  "revision": "a4cf78788a27f4fda9fa1c50e75cf16d2e8cf0f9",
+  "evidence": "https://github.com/GolomtArts/hyperliquid-btc-orderflow/actions/runs/48313319983",
+  "required_round_trips_per_variant": 100,
+  "variants": [
+    {"hold_seconds": 10, "completed": 2, "net_usdc": "-0.17179269000"},
+    {"hold_seconds": 30, "completed": 2, "net_usdc": "-0.22608711150"},
+    {"hold_seconds": 60, "completed": 2, "net_usdc": "-0.3586267275000000000000000027"},
+    {"hold_seconds": 300, "completed": 1, "net_usdc": "-0.09395262600"}
+  ]
+}
