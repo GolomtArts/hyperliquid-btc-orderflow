@@ -83,6 +83,40 @@ def check_jumps(rows):
         previous = close
 
 
+def pages(start, stop):
+    for index, begin in enumerate(range(start, stop, 480 * HOUR)):
+        end = min(begin + 480 * HOUR, stop)
+        bounds = dict(coin="BTC", startTime=begin, endTime=end-1)
+        yield "candles", f"candles-{index:03d}.json", dict(type="candleSnapshot", req=dict(bounds, interval="1h")), begin, end
+        yield "funding", f"funding-{index:03d}.json", dict(type="fundingHistory", **bounds), begin, end
+
+
+def load_hourly(directory):
+    """Validate a complete archive before exposing any observations to research."""
+    manifest = json.loads((directory / "manifest.json").read_bytes())
+    if manifest["status"] != "valid" or manifest["endpoint"] != ENDPOINT:
+        raise ValueError("requires a validated mainnet archive")
+    start, stop = (int(datetime.fromisoformat(manifest[k]).timestamp()*1000)
+                   for k in ("start_inclusive", "end_exclusive"))
+    if not 0 < stop-start <= 5000 * HOUR or start % HOUR or stop % HOUR:
+        raise ValueError("invalid archive window")
+    by_kind = {"candles": [], "funding": []}
+    for page, (kind, name, body, begin, end) in zip(manifest["pages"], pages(start, stop), strict=True):
+        if page["file"] != name or page["request"] != body:
+            raise ValueError("archive page mismatch")
+        raw = (directory / name).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != page["sha256"]:
+            raise ValueError(f"digest mismatch: {name}")
+        rows = json.loads(raw)
+        validate(kind, rows, begin, end)
+        by_kind[kind].extend(rows)
+    check_jumps(by_kind["candles"])
+    return [dict(open_ms=c["t"], bar_available_from_ms=c["T"]+1, funding_event_ms=f["time"],
+                 open=c["o"], high=c["h"], low=c["l"], close=c["c"], volume=c["v"],
+                 funding_rate=f["fundingRate"], premium=f["premium"])
+            for c, f in zip(by_kind["candles"], by_kind["funding"], strict=True)]
+
+
 def collect(start, stop, root, fetch=request):
     now = int(time.time() * 1000)
     plan = json.loads(PLAN.read_text())
@@ -97,25 +131,20 @@ def collect(start, stop, root, fetch=request):
                   acquired_from=iso(now), purpose="development", expected_hours=(stop-start)//HOUR)
     try:
         candles = []
-        for index, begin in enumerate(range(start, stop, 480 * HOUR)):
-            end = min(begin + 480 * HOUR, stop)
-            bounds = dict(coin="BTC", startTime=begin, endTime=end-1)
-            for kind, body in (("candles", dict(type="candleSnapshot", req=dict(bounds, interval="1h"))),
-                               ("funding", dict(type="fundingHistory", **bounds))):
-                raw = fetch(body)
-                name = f"{kind}-{index:03d}.json"
-                (staging / name).write_bytes(raw)
-                page = dict(file=name, request=body, sha256=hashlib.sha256(raw).hexdigest(),
-                            acquired_at=iso(int(time.time()*1000)))
-                report["pages"].append(page)
-                rows = json.loads(raw)
-                validate(kind, rows, begin, end)
-                page["rows"] = len(rows)
-                if kind == "candles":
-                    candles.extend(rows)
+        for kind, name, body, begin, end in pages(start, stop):
+            raw = fetch(body)
+            (staging / name).write_bytes(raw)
+            page = dict(file=name, request=body, sha256=hashlib.sha256(raw).hexdigest(),
+                        acquired_at=iso(int(time.time()*1000)))
+            report["pages"].append(page)
+            rows = json.loads(raw)
+            validate(kind, rows, begin, end)
+            page["rows"] = len(rows)
+            if kind == "candles":
+                candles.extend(rows)
         check_jumps(candles)
         report["status"] = "valid"
-    except Exception as exc:
+    except BaseException as exc:
         report.update(status="quarantine", error=str(exc))
         raise
     finally:
@@ -129,8 +158,15 @@ def collect(start, stop, root, fetch=request):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--start", required=True, help="inclusive UTC date")
-    parser.add_argument("--end", required=True, help="exclusive UTC date")
-    parser.add_argument("--root", type=Path, default=Path("data/hyperliquid"))
+    actions = parser.add_subparsers(dest="action", required=True)
+    download = actions.add_parser("download")
+    download.add_argument("--start", required=True, help="inclusive UTC date")
+    download.add_argument("--end", required=True, help="exclusive UTC date")
+    download.add_argument("--root", type=Path, default=Path("data/hyperliquid"))
+    verify = actions.add_parser("verify")
+    verify.add_argument("directory", type=Path)
     args = parser.parse_args()
-    collect(midnight(args.start), midnight(args.end), args.root)
+    if args.action == "download":
+        collect(midnight(args.start), midnight(args.end), args.root)
+    else:
+        print(json.dumps({"verified_hours": len(load_hourly(args.directory))}))

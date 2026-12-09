@@ -1,0 +1,67 @@
+{
+  "endpoint": "https://api.hyperliquid.xyz/info",
+  "market": "Hyperliquid native BTC perpetual",
+  "interval": "1h",
+  "start_inclusive": "2026-11-09T00:00:00+00:00",
+  "end_exclusive": "2026-12-09T00:00:00+00:00",
+  "pages": [
+    {
+      "file": "candles-000.json",
+      "request": {
+        "type": "candleSnapshot",
+        "req": {
+          "coin": "BTC",
+          "startTime": 1794182400000,
+          "endTime": 1795910399999,
+          "interval": "1h"
+        }
+      },
+      "sha256": "37de5ec58f868882d1f0c2a6ef4a825937fc902499af6a0c42e40cfd0a6e64bf",
+      "acquired_at": "2026-12-09T21:39:40.136000+00:00",
+      "rows": 480
+    },
+    {
+      "file": "funding-000.json",
+      "request": {
+        "type": "fundingHistory",
+        "coin": "BTC",
+        "startTime": 1794182400000,
+        "endTime": 1795910399999
+      },
+      "sha256": "bdf6cc9125455b2707201a5c6776ecd85f5912857f89642b032483d35c43fa78",
+      "acquired_at": "2026-12-09T21:39:45.429000+00:00",
+      "rows": 480
+    },
+    {
+      "file": "candles-001.json",
+      "request": {
+        "type": "candleSnapshot",
+        "req": {
+          "coin": "BTC",
+          "startTime": 1795910400000,
+          "endTime": 1796774399999,
+          "interval": "1h"
+        }
+      },
+      "sha256": "7e9828b283ff5c08b5407e60cdc7d196fb269d7b64b907c657d0d739f22f66a6",
+      "acquired_at": "2026-12-09T21:39:50.106000+00:00",
+      "rows": 240
+    },
+    {
+      "file": "funding-001.json",
+      "request": {
+        "type": "fundingHistory",
+        "coin": "BTC",
+        "startTime": 1795910400000,
+        "endTime": 1796774399999
+      },
+      "sha256": "20691e128bf885d172d6182f75de7da2808a0c496b266d3299d428acab75de03",
+      "acquired_at": "2026-12-09T21:39:55.081000+00:00",
+      "rows": 240
+    }
+  ],
+  "acquired_from": "2026-12-09T21:39:34.612000+00:00",
+  "purpose": "development",
+  "expected_hours": 720,
+  "status": "valid"
+}

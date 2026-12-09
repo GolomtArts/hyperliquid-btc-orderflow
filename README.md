@@ -8,6 +8,8 @@ The [Section III backtester, reproduction steps and seven-gate reports](research
 
 The Section II review files are in .claude/agents, .claude/skills and research/. The public order-flow capture is one candidate family under review. Its results do not grant paper admission or authorize a funded deployment.
 
+The [Section IV market-data pipeline and frozen BTC window](research/README.md#section-iv) use public Hyperliquid endpoints without trading credentials.
+
 ## Run from the repository root
 
 Use Python 3.11+ on Linux or macOS. Streaming also needs Node.js 22.4+ for its built-in WebSocket client. The offline example and replay use the Python standard library.
