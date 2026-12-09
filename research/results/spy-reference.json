@@ -1,0 +1,61 @@
+{
+  "verdict": "REJECT",
+  "daily_observations": 4025,
+  "gates": {
+    "look_ahead": {
+      "status": "PASS",
+      "value": true,
+      "rule": "shift to a strictly later open/book"
+    },
+    "sample_size": {
+      "status": "FAIL",
+      "value": 0,
+      "rule": ">= 100 completed round trips"
+    },
+    "costs": {
+      "status": "PASS",
+      "value": "0.8754866605974134",
+      "rule": "positive net at 2x fees and execution slippage",
+      "unresolved_positions": 0
+    },
+    "unseen_data": {
+      "status": "INCOMPLETE",
+      "value": 0.8288554065308678,
+      "rule": "final 30%, annualized Sharpe >= 0.5",
+      "first_holdout_date": "2011-03-17",
+      "reservation_attested": false
+    },
+    "walk_forward": {
+      "status": "PASS",
+      "value": 5,
+      "rule": "positive net in >= 5 of 6 chronological windows",
+      "window_returns": [
+        0.023471721395065037,
+        0.29880456922650556,
+        -0.40917959419200334,
+        0.733622228154494,
+        0.411141300837238,
+        0.21718968915096282
+      ]
+    },
+    "significance": {
+      "status": "FAIL",
+      "value": 1.186567842717692,
+      "rule": "daily-return t > 3"
+    },
+    "selection_bias": {
+      "status": "INCOMPLETE",
+      "value": null,
+      "rule": "DSR >= 0.95 across all registered trials"
+    }
+  },
+  "open_position": 1,
+  "cost_unit": "marked compounded return fraction, before terminal liquidation",
+  "first_date": "2000-01-03",
+  "last_date": "2016-01-04",
+  "input_sha256": "0968f804c2594ec6fd2d0624e4271b8e351169946260f31e32c6048189ec8098",
+  "trial_count": 1,
+  "source": "public retrospective SPY engineering reference",
+  "net_return": 0.8774142654422938,
+  "evaluator_sha256": "f8fc92eabcc0114fdfce186758cda30178e7fdac71e40ec0317e35d7926d8eb5"
+}
