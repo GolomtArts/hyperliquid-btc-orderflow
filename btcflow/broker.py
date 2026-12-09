@@ -113,10 +113,11 @@ class Broker:
         self.save({"event":"ack", "cloid":request, "status":status, "time":int(time.time()*1000)})
 
 def connect(network):
+    if network != "testnet":
+        raise ValueError("signed orders are testnet-only during research validation")
     from eth_account import Account
     from hyperliquid.exchange import Exchange
     from hyperliquid.utils import constants
     signer = Account.from_key(os.environ["HL_AGENT_KEY"])
     account = os.environ["HL_ACCOUNT"]
-    url = constants.TESTNET_API_URL if network == "testnet" else constants.MAINNET_API_URL
-    return Exchange(signer, url, account_address=account, timeout=8), account
+    return Exchange(signer, constants.TESTNET_API_URL, account_address=account, timeout=8), account

@@ -27,8 +27,8 @@ def exclusive(stack, path):
 
 def trade(args, stack):
     from .broker import Broker, connect
-    if args.network == "mainnet" and not args.enable_real_orders:
-        raise ValueError("mainnet execution requires --enable-real-orders")
+    if args.network != "testnet" or args.enable_real_orders:
+        raise ValueError("research stage uses testnet only; --enable-real-orders is disabled")
     exclusive(stack, args.state)
     api, account = connect(args.network)
     broker = Broker(api, account, args.state, args.hold, args.notional, args.daily_loss)
