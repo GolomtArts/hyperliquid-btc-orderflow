@@ -1,6 +1,12 @@
 name: BTC mainnet paper check
 on:
   workflow_dispatch:
+    inputs:
+      seconds:
+        description: "Public BTC recording length in seconds"
+        type: choice
+        options: ['420', '480', '600']
+        default: '420'
 permissions:
   contents: read
 concurrency:
@@ -21,7 +27,9 @@ jobs:
         with:
           node-version: '22'
       - name: Record public BTC data and verify replay
-        run: python -m scripts.check_feed --seconds 420 --output runtime/capture
+        env:
+          CAPTURE_SECONDS: ${{ inputs.seconds || '420' }}
+        run: python -m scripts.check_feed --seconds "$CAPTURE_SECONDS" --output runtime/capture
       - name: Save capture, fills and summary
         if: always()
         uses: actions/upload-artifact@v4
