@@ -1,0 +1,221 @@
+{
+  "author": "deterministic evaluator",
+  "input_type": "closed SQLite tape",
+  "observation_end_utc": "2026-12-09T21:48:12.510000+00:00",
+  "market": "Hyperliquid BTC perpetual / USDC",
+  "mode": "offline paper research",
+  "start_ms": 1796852413517,
+  "end_ms": 1796852892510,
+  "data_sha256": "3b64999d79e128a2707982741a1549692ca529ad424689a770a793ccb67c55de",
+  "engine_sha256": "d711d0da95676ea850a9076e7b1d89c1208df3b593a98def075008386d33f938",
+  "family_sha256": "df5eec335c2c80ef6a45adfab5d99bb2bb8e71480aae79a3e8265fb5fe464d6f",
+  "trial_ids": [
+    10,
+    30,
+    60,
+    300
+  ],
+  "audited_entries": 2,
+  "trial_count": 4,
+  "prior_ledger_sha256": null,
+  "fee_bps": 4.5,
+  "latency_ms": 250,
+  "target_usdc": 100,
+  "funding_model": "completed fills stay within one UTC hour",
+  "daily_equity_start_usdc": 100,
+  "broken_utc_days": [
+    "2026-12-09"
+  ],
+  "holdout_plan_sha256": null,
+  "candidates": {
+    "10": {
+      "verdict": "REJECT",
+      "daily_observations": 0,
+      "gates": {
+        "look_ahead": {
+          "status": "PASS",
+          "value": true,
+          "rule": "shift to a strictly later open/book"
+        },
+        "sample_size": {
+          "status": "FAIL",
+          "value": 2,
+          "rule": ">= 100 completed round trips"
+        },
+        "costs": {
+          "status": "FAIL",
+          "value": "-0.02277730000",
+          "rule": "positive net at 2x fees and execution slippage",
+          "unresolved_positions": 0
+        },
+        "unseen_data": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "final 30%, annualized Sharpe >= 0.5",
+          "first_holdout_date": null,
+          "reservation_attested": false
+        },
+        "walk_forward": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "positive net in >= 5 of 6 chronological windows",
+          "window_returns": null
+        },
+        "significance": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "daily-return t > 3"
+        },
+        "selection_bias": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "DSR >= 0.95 across all registered trials"
+        }
+      },
+      "net_usdc": "0.16635635000",
+      "trial_id": "2830ae92861d39bff05e34f8fa453a3ddfb09545580347420e6bd99c50efa8f8"
+    },
+    "30": {
+      "verdict": "REJECT",
+      "daily_observations": 0,
+      "gates": {
+        "look_ahead": {
+          "status": "PASS",
+          "value": true,
+          "rule": "shift to a strictly later open/book"
+        },
+        "sample_size": {
+          "status": "FAIL",
+          "value": 2,
+          "rule": ">= 100 completed round trips"
+        },
+        "costs": {
+          "status": "FAIL",
+          "value": "-0.27052917700",
+          "rule": "positive net at 2x fees and execution slippage",
+          "unresolved_positions": 0
+        },
+        "unseen_data": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "final 30%, annualized Sharpe >= 0.5",
+          "first_holdout_date": null,
+          "reservation_attested": false
+        },
+        "walk_forward": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "positive net in >= 5 of 6 chronological windows",
+          "window_returns": null
+        },
+        "significance": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "daily-return t > 3"
+        },
+        "selection_bias": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "DSR >= 0.95 across all registered trials"
+        }
+      },
+      "net_usdc": "-0.08028458850",
+      "trial_id": "83e0d7023d22146078c94a45f21b479e61441174f6f2f9c0ddb59d8ff082ae4c"
+    },
+    "60": {
+      "verdict": "REJECT",
+      "daily_observations": 0,
+      "gates": {
+        "look_ahead": {
+          "status": "PASS",
+          "value": true,
+          "rule": "shift to a strictly later open/book"
+        },
+        "sample_size": {
+          "status": "FAIL",
+          "value": 2,
+          "rule": ">= 100 completed round trips"
+        },
+        "costs": {
+          "status": "FAIL",
+          "value": "-0.32534937000",
+          "rule": "positive net at 2x fees and execution slippage",
+          "unresolved_positions": 0
+        },
+        "unseen_data": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "final 30%, annualized Sharpe >= 0.5",
+          "first_holdout_date": null,
+          "reservation_attested": false
+        },
+        "walk_forward": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "positive net in >= 5 of 6 chronological windows",
+          "window_returns": null
+        },
+        "significance": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "daily-return t > 3"
+        },
+        "selection_bias": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "DSR >= 0.95 across all registered trials"
+        }
+      },
+      "net_usdc": "-0.13607968500",
+      "trial_id": "e7ccc856db7179d0507ec43989fc085c1f734783a1d142b97c4727dc1cf8dfe3"
+    },
+    "300": {
+      "verdict": "REJECT",
+      "daily_observations": 0,
+      "gates": {
+        "look_ahead": {
+          "status": "PASS",
+          "value": true,
+          "rule": "shift to a strictly later open/book"
+        },
+        "sample_size": {
+          "status": "FAIL",
+          "value": 1,
+          "rule": ">= 100 completed round trips"
+        },
+        "costs": {
+          "status": "INCOMPLETE",
+          "value": "-0.74773360000",
+          "rule": "positive net at 2x fees and execution slippage",
+          "unresolved_positions": 1
+        },
+        "unseen_data": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "final 30%, annualized Sharpe >= 0.5",
+          "first_holdout_date": null,
+          "reservation_attested": false
+        },
+        "walk_forward": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "positive net in >= 5 of 6 chronological windows",
+          "window_returns": null
+        },
+        "significance": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "daily-return t > 3"
+        },
+        "selection_bias": {
+          "status": "INCOMPLETE",
+          "value": null,
+          "rule": "DSR >= 0.95 across all registered trials"
+        }
+      },
+      "net_usdc": "-0.64986680000",
+      "trial_id": "42311e53242a7cf96f4caa6bb5ae76b158e65df8c7f4f00d319ed43841dee527"
+    }
+  },
+  "evaluator_sha256": "f8fc92eabcc0114fdfce186758cda30178e7fdac71e40ec0317e35d7926d8eb5"
+}

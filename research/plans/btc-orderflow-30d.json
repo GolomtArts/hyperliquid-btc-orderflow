@@ -1,0 +1,16 @@
+{
+  "market": "Hyperliquid BTC perpetual / USDC",
+  "family_sha256": "df5eec335c2c80ef6a45adfab5d99bb2bb8e71480aae79a3e8265fb5fe464d6f",
+  "frozen_at": "2026-12-09T21:39:34.540209+00:00",
+  "first_evaluation_date": "2026-12-12",
+  "last_evaluation_date": "2027-01-10",
+  "first_holdout_date": "2027-01-02",
+  "holdout_unseen": true,
+  "complete_trial_ids": [
+    "2830ae92861d39bff05e34f8fa453a3ddfb09545580347420e6bd99c50efa8f8",
+    "83e0d7023d22146078c94a45f21b479e61441174f6f2f9c0ddb59d8ff082ae4c",
+    "e7ccc856db7179d0507ec43989fc085c1f734783a1d142b97c4727dc1cf8dfe3",
+    "42311e53242a7cf96f4caa6bb5ae76b158e65df8c7f4f00d319ed43841dee527"
+  ],
+  "data_required": "Continuously captured L2 books and public trade prints in arrival order. UTC daily coverage. Apply frozen Section III evaluator. Insufficient coverage leaves gates incomplete."
+}

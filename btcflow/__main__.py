@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .demo import fixture
 from .engine import Book, HOUR, HORIZONS, MAX_AGE, Signal, Study
-from .feed import Tape, messages
+from .feed import Tape, market_fields, messages
 
 
 def show(data, file=sys.stdout):
@@ -92,6 +92,9 @@ def run():
             p.add_argument("--db", required=True)
         if name == "paper":
             p.add_argument("--network", choices=["mainnet","testnet"], default="mainnet")
+    p = sub.add_parser("record", help="record public BTC depth and trades without computing signals")
+    p.add_argument("--db", required=True)
+    p.add_argument("--plan", type=Path, required=True, help="UTC date bounds of a frozen evaluation plan")
     p = sub.add_parser("trade", help="signed single-horizon execution, dedicated account required")
     p.add_argument("--network", choices=["mainnet","testnet"], default="testnet")
     p.add_argument("--state", required=True)
@@ -102,6 +105,29 @@ def run():
     p.add_argument("--enable-real-orders", action="store_true")
     args = parser.parse_args()
     with ExitStack() as stack:
+        if args.command == "record":
+            from research.market_data import DAY, midnight
+            plan = json.loads(args.plan.read_text())
+            begin = midnight(plan["first_evaluation_date"])
+            end = midnight(plan["last_evaluation_date"]) + DAY
+            if end <= begin or int(time.time() * 1000) >= end:
+                raise ValueError("invalid or expired recording window")
+            exclusive(stack, args.db)
+            tape = Tape(args.db, "mainnet")
+            stack.callback(tape.db.close)
+            tape.reserve_window(begin, end)
+            stream = messages("mainnet")
+            stack.callback(stream.close)
+            try:
+                for item in stream:
+                    now = item["received"]
+                    if now >= end:
+                        break
+                    if now >= begin:
+                        tape.append(market_fields(item))
+            except KeyboardInterrupt:
+                pass
+            return
         if args.command == "trade":
             trade(args, stack)
             return

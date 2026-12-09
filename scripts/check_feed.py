@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from btcflow.engine import MAX_AGE, Study
-from btcflow.feed import Tape, messages
+from btcflow.feed import Tape, market_fields, messages
 
 
 class EndCapture(Exception):
@@ -48,7 +48,7 @@ def observe(duration, directory):
                 while (remaining := deadline - time.monotonic()) > 0:
                     signal.setitimer(signal.ITIMER_REAL, remaining)
                     try:
-                        item = next(stream)
+                        item = market_fields(next(stream))
                     finally:
                         signal.setitimer(signal.ITIMER_REAL, 0)
                     channel = item["channel"]
@@ -56,10 +56,6 @@ def observe(duration, directory):
                         previous_book = None
                     if channel == "trades":
                         for trade in item["data"]:
-                            # Retain the market fields used by the engine, omit trader addresses.
-                            for key in list(trade):
-                                if key not in {"coin","time","tid","side","sz","px"}:
-                                    del trade[key]
                             if trade["coin"] == "BTC":
                                 counters["trade_prints"] += 1
                     if channel == "l2Book" and -250 <= item["received"] - item["data"]["time"] <= MAX_AGE:

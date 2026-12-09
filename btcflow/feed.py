@@ -46,6 +46,18 @@ class Tape:
         self.db.execute("INSERT OR IGNORE INTO meta VALUES (?)", (network,))
         self.db.commit()
 
+    def reserve_window(self, start, end):
+        with self.db:
+            self.db.execute("CREATE TABLE IF NOT EXISTS research_window (start_ms INTEGER, end_ms INTEGER)")
+            window = self.db.execute("SELECT start_ms, end_ms FROM research_window").fetchall()
+            if window:
+                if window != [(start, end)]:
+                    raise ValueError("tape is reserved for another window")
+                return
+            if self.db.execute("SELECT 1 FROM events LIMIT 1").fetchone():
+                raise ValueError("use a dedicated reserved tape")
+            self.db.execute("INSERT INTO research_window VALUES (?, ?)", (start, end))
+
     def append(self, item):
         with self.db:
             self.db.execute("INSERT INTO events(payload) VALUES (?)", (json.dumps(item, separators=(",", ":")),))
@@ -53,3 +65,11 @@ class Tape:
     def read(self):
         for row, in self.db.execute("SELECT payload FROM events ORDER BY seq"):
             yield json.loads(row)
+
+
+def market_fields(item):
+    """Keep only the trade fields required to reproduce the signal."""
+    if item["channel"] != "trades":
+        return item
+    fields = ("coin", "time", "tid", "side", "sz", "px")
+    return {**item, "data": [{k: trade[k] for k in fields} for trade in item["data"]]}
