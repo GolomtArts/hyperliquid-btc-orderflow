@@ -4,6 +4,8 @@ A BTC/USDC perpetual-futures research and execution system for Hyperliquid. It r
 
 **Release status:** research prototype. The included example is synthetic. The repository makes no claim of exchange acceptance, continuous uptime, trading performance or a profitable holding period. Signed execution requires separate account-level testing.
 
+The [Section III backtester, reproduction steps and seven-gate reports](research/README.md#section-iii) cover the original BTC capture and the SPY control.
+
 The Section II review files are in .claude/agents, .claude/skills and research/. The public order-flow capture is one candidate family under review. Its results do not grant paper admission or authorize a funded deployment.
 
 ## Run from the repository root
